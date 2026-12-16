@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasty Bites</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"
+        integrity="sha384-DyZ88mC6Up2uqS4h/KRgHuoeGwBcD4Ng9SiP4dIRy0EXTlnuz47vAwmeGwVChigm" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+        <a href="#home" class="logo"><i class="fas fa-utensils"></i>Tasty Bites</a>
+
+        <div id="menu-bar" class="fas fa-bars" aria-label="Toggle navigation" role="button" tabindex="0"></div>
+
+        <nav class="navbar">
+            <a href="#home" class="active">home</a>
+            <a href="#speciality">our special</a>
+            <a href="#popular">popular foods</a>
+            <a href="#gallery">gallery</a>
+            <a href="#lucky-charm">kitchen charm</a>
+            <a href="#order" class="nav-order-link"><button type="button" class="btn0">Order Now</button></a>
+        </nav>
+
+        <div class="header-actions">
+            <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button type="button" id="cart-btn" class="icon-btn cart-toggle" aria-label="Open cart" title="Your Cart">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+
+        <div class="scroll-progress" id="scroll-progress"></div>
+    </header>
+
+    <section class="home" id="home">
+        <div class="content">
+            <span class="home-badge"><i class="fas fa-bolt"></i> Fresh &amp; Fast Delivery</span>
+            <h3>Tasty Bites</h3>
+            <p>Welcome to Tasty Bites, where every meal is a culinary masterpiece delivered straight to your door.
+                Explore a world of flavors with our diverse menu, curated from the finest ingredients and prepared by
+                top chefs. Whether you're craving gourmet cuisine, comforting classics, or exotic dishes, Tasty Bites
+                promises a dining experience that's always fresh, delicious, and convenient. Order now and indulge in
+                the delight of exceptional food, made just for you. Bon appétit!</p>
+            <div class="home-cta">
+                <a href="#order" class="btn">order now</a>
+                <a href="#popular" class="btn btn-outline-dark">explore menu</a>
+            </div>
+        </div>
+
+        <div class="image">
+            <img src="images/home-img.jpg" alt="Delicious signature meal">
+        </div>
+    </section>
+
+    <section class="speciality" id="speciality">
+        <h1 class="heading"> our <span>special</span> </h1>
+
+        <div class="box-container">
+            <div class="box" data-category="burgers" tabindex="0">
+                <img class="image" src="images/burger.jpg" alt="Smoky Brioche Smash Burger">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-hamburger"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 540 kcal</div>
+                    <h3>Smoky Brioche Smash Burger</h3>
+                    <p><span>Double seared patty layered with aged cheddar, crisp lettuce, caramelized onions, and smoky house sauce inside a toasted brioche bun.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> Brioche Bun, Grilled Patty, Aged Cheddar, Crisp Lettuce, Caramelized Onion, Smoky House Sauce</p>
+                    <button type="button" class="special-filter-btn" data-filter="burgers">View in Menu <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-category="all" tabindex="0">
+                <img class="image" src="images/pizza.jpg" alt="Wood-Fired Margherita Pizza">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-pizza-slice"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 680 kcal</div>
+                    <h3>Wood-Fired Margherita Pizza</h3>
+                    <p><span>Hand-stretched sourdough crust baked crisp with crushed San Marzano tomatoes, melted buffalo mozzarella, and fragrant sweet basil.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> Sourdough Crust, San Marzano Tomato Sauce, Buffalo Mozzarella, Sweet Basil, Extra Virgin Olive Oil</p>
+                    <button type="button" class="special-filter-btn" data-filter="all">Explore Menu <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-category="ice-cream" tabindex="0">
+                <img class="image" src="images/gelato.jpg" alt="Belgian Dark Chocolate Gelato">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-ice-cream"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 320 kcal</div>
+                    <h3>Belgian Dark Chocolate Gelato</h3>
+                    <p><span>Velvety slow-churned Italian-style gelato crafted from 70% Belgian cocoa, fresh farm cream, and crunchy roasted cocoa nibs.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> 70% Belgian Cocoa, Whole Cream, Farm Milk, Roasted Cocoa Nibs, Organic Cane Sugar</p>
+                    <button type="button" class="special-filter-btn" data-filter="ice-cream">View Ice-Creams <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-category="drinks" tabindex="0">
+                <img class="image" src="images/mint-cooler.jpg" alt="Mint Lime Fizz Sparkler">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-cocktail"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 110 kcal</div>
+                    <h3>Mint Lime Fizz Sparkler</h3>
+                    <p><span>Crisp botanical cooler muddled with garden-fresh mint leaves, zesty key lime juice, and chilled sparkling mineral water.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> Fresh Mint Leaves, Pressed Key Lime, Sparkling Soda, Organic Cane Syrup, Crushed Ice</p>
+                    <button type="button" class="special-filter-btn" data-filter="drinks">View Drinks <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-category="sweets" tabindex="0">
+                <img class="image" src="images/mithai.jpg" alt="Kesar Pista Mithai Box">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-cookie-bite"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 310 kcal</div>
+                    <h3>Kesar Pista Mithai Box</h3>
+                    <p><span>Festive handcrafted milk fudge infused with aromatic Kashmiri saffron strands, crushed green pistachios, and fragrant cardamom.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> Slow-Reduced Khoya, Kashmiri Saffron, Roasted Pistachios, Pure Cow Ghee, Green Cardamom</p>
+                    <button type="button" class="special-filter-btn" data-filter="sweets">View Sweets <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-category="all" tabindex="0">
+                <img class="image" src="images/pancakes.jpg" alt="Buttermilk Blueberry Pancakes">
+                <div class="content">
+                    <div class="special-icon"><i class="fas fa-utensils"></i></div>
+                    <div class="cal-tag"><i class="fas fa-fire-alt"></i> 390 kcal</div>
+                    <h3>Buttermilk Blueberry Pancakes</h3>
+                    <p><span>Golden fluffy griddle stack studded with juicy wild blueberries, finished with whipped farm butter and warm pure maple syrup.</span></p>
+                    <p class="recipe-ingredients"><strong>Ingredients:</strong> Buttermilk Batter, Wild Blueberries, Pure Maple Syrup, Whipped Butter, Farm Eggs</p>
+                    <button type="button" class="special-filter-btn" data-filter="all">Explore Menu <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="popular" id="popular">
+        <h1 class="heading">our <span>popular</span> foods</h1>
+
+        <div class="menu-controls">
+            <div class="filter-buttons" role="tablist" aria-label="Food categories">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="burgers">Burgers</button>
+                <button type="button" class="filter-btn" data-filter="sweets">Cakes &amp; Mithai</button>
+                <button type="button" class="filter-btn" data-filter="drinks">Coolers</button>
+                <button type="button" class="filter-btn" data-filter="ice-cream">Sundaes</button>
+                <button type="button" class="filter-btn" data-filter="favorites"><i class="fas fa-heart"></i> Favorites</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="menu-search" placeholder="Search dishes or ingredients..." aria-label="Search popular foods">
+                <button type="button" id="clear-search" class="clear-search hidden" aria-label="Clear search">&times;</button>
+            </div>
+        </div>
+
+        <div class="box-container" id="popular-grid">
+            <div class="box" data-id="burger" data-name="Classic Cheddar Smash Burger" data-price="250" data-price-range="₹150 - ₹450"
+                data-calories="540"
+                data-ingredients="Brioche Bun, Double Seared Patty, Aged Cheddar, Iceberg Lettuce, Pickles, Smoky House Sauce"
+                data-category="burgers"
+                data-desc="Juicy seared patty layered with aged cheddar, crisp iceberg lettuce, dill pickles, and smoky house sauce in a toasted brioche bun.">
+                <span class="price"> ₹150 - ₹450 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 540 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Classic Cheddar Smash Burger to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/burger.jpg" alt="Classic Cheddar Smash Burger" class="menu-img">
+                <h3>Classic Cheddar Smash Burger</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Brioche Bun, Double Seared Patty, Aged Cheddar, Iceberg Lettuce, Pickles, Smoky House Sauce</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-id="cakes" data-name="Belgian Chocolate Truffle Cake" data-price="650" data-price-range="₹500 - ₹2100"
+                data-calories="420"
+                data-ingredients="Dark Couverture Chocolate, Moist Cocoa Sponge, Whipped Ganache, Espresso Syrup, Fresh Berries"
+                data-category="sweets"
+                data-desc="Moist artisan celebration cake layered with espresso-brushed cocoa sponge, silky whipped ganache, and fresh seasonal berries.">
+                <span class="price"> ₹500 - ₹2100 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 420 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Belgian Chocolate Truffle Cake to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/cake.jpg" alt="Belgian Chocolate Truffle Cake" class="menu-img">
+                <h3>Belgian Chocolate Truffle Cake</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Dark Couverture Chocolate, Moist Cocoa Sponge, Whipped Ganache, Espresso Syrup, Fresh Berries</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-id="sweets" data-name="Kesar Pista Barfi Platter" data-price="180" data-price-range="₹50 - ₹400"
+                data-calories="310"
+                data-ingredients="Milk Khoya, Kashmiri Saffron Strands, Roasted Pistachios, Pure Cow Ghee, Green Cardamom"
+                data-category="sweets"
+                data-desc="Handcrafted melt-in-the-mouth barfi slow-cooked with pure cow ghee, Kashmiri saffron, roasted pistachios, and cardamom.">
+                <span class="price"> ₹50 - ₹400 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 310 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Kesar Pista Barfi Platter to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/mithai.jpg" alt="Kesar Pista Barfi Platter" class="menu-img">
+                <h3>Kesar Pista Barfi Platter</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Milk Khoya, Kashmiri Saffron Strands, Roasted Pistachios, Pure Cow Ghee, Green Cardamom</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-id="cupcakes" data-name="Red Velvet Cream Cheese Cupcakes" data-price="140" data-price-range="₹30 - ₹600"
+                data-calories="290"
+                data-ingredients="Cocoa Buttermilk Sponge, Cream Cheese Frosting, Madagascar Vanilla, Cultured Butter, Beet Cocoa"
+                data-category="sweets"
+                data-desc="Tender crimson cocoa buttermilk cupcakes crowned with swirls of tangy Madagascar vanilla cream cheese frosting.">
+                <span class="price"> ₹30 - ₹600 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 290 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Red Velvet Cream Cheese Cupcakes to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/cupcakes.jpg" alt="Red Velvet Cream Cheese Cupcakes" class="menu-img">
+                <h3>Red Velvet Cream Cheese Cupcakes</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Cocoa Buttermilk Sponge, Cream Cheese Frosting, Madagascar Vanilla, Cultured Butter</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-id="drinks" data-name="Alphonso Mango Passion Cooler" data-price="80" data-price-range="₹40 - ₹120"
+                data-calories="145"
+                data-ingredients="Alphonso Mango Puree, Passionfruit Pulp, Sparkling Water, Fresh Mint, Lime Zest"
+                data-category="drinks"
+                data-desc="Chilled tropical refresher blended with ripe Alphonso mango puree, tangy passionfruit pulp, mint, and sparkling water.">
+                <span class="price"> ₹40 - ₹120 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 145 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Alphonso Mango Passion Cooler to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/mango-cooler.jpg" alt="Alphonso Mango Passion Cooler" class="menu-img">
+                <h3>Alphonso Mango Passion Cooler</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Alphonso Mango Puree, Passionfruit Pulp, Sparkling Water, Fresh Mint, Lime Zest</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+
+            <div class="box" data-id="ice-cream" data-name="Madagascar Vanilla &amp; Berry Sundae" data-price="150" data-price-range="₹35 - ₹380"
+                data-calories="340"
+                data-ingredients="Whole Cream, Madagascar Vanilla Bean, Strawberry Compote, Roasted Almonds, Waffle Crunch"
+                data-category="ice-cream"
+                data-desc="Slow-churned Madagascar vanilla bean scoops layered with warm strawberry compote, toasted almonds, and crisp waffle crunch.">
+                <span class="price"> ₹35 - ₹380 </span>
+                <span class="calorie-badge"><i class="fas fa-fire-alt"></i> 340 kcal</span>
+                <button type="button" class="fav-btn" aria-label="Save Madagascar Vanilla &amp; Berry Sundae to favorites" title="Add to favorites">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="images/sundae.jpg" alt="Madagascar Vanilla &amp; Berry Sundae" class="menu-img">
+                <h3>Madagascar Vanilla &amp; Berry Sundae</h3>
+                <p class="card-ingredients"><strong>Ingredients:</strong> Whole Cream, Madagascar Vanilla Bean, Strawberry Compote, Roasted Almonds, Waffle Crunch</p>
+                <div class="stars" aria-label="5 out of 5 stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="card-actions">
+                    <button type="button" class="btn add-to-cart-btn"><i class="fas fa-cart-plus"></i> add to cart</button>
+                    <button type="button" class="btn btn-quick-view" title="Recipe &amp; Nutrition"><i class="fas fa-eye"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <p class="empty-menu-msg hidden" id="empty-menu-msg">No dishes match your filter. Try another category or search term!</p>
+    </section>
+
+    <section class="gallery" id="gallery">
+        <h1 class="heading">our food <span>gallery</span></h1>
+
+        <div class="box-container">
+            <div class="box" data-title="Classic Cheddar Smash Burger" data-calories="540 kcal"
+                data-ingredients="Brioche Bun, Double Seared Patty, Aged Cheddar, Crisp Lettuce, Pickles, Smoky House Sauce"
+                data-caption="Juicy double seared patty with melted aged cheddar, crisp lettuce, pickles, and smoky house sauce.">
+                <img src="images/burger.jpg" alt="Classic Cheddar Smash Burger">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 540 kcal</span>
+                    <h3>Classic Cheddar Smash Burger</h3>
+                    <p><strong>Ingredients:</strong> Brioche Bun, Double Seared Patty, Aged Cheddar, Crisp Lettuce, Pickles, Smoky House Sauce</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Classic Cheddar Smash Burger">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Buttermilk Blueberry Pancakes" data-calories="390 kcal"
+                data-ingredients="Buttermilk Batter, Wild Blueberries, Pure Maple Syrup, Whipped Butter, Farm Eggs"
+                data-caption="Fluffy golden buttermilk pancakes studded with wild blueberries and topped with whipped butter and maple syrup.">
+                <img src="images/pancakes.jpg" alt="Buttermilk Blueberry Pancakes">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 390 kcal</span>
+                    <h3>Buttermilk Blueberry Pancakes</h3>
+                    <p><strong>Ingredients:</strong> Buttermilk Batter, Wild Blueberries, Pure Maple Syrup, Whipped Butter, Farm Eggs</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Buttermilk Blueberry Pancakes">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Red Velvet Cream Cheese Cupcakes" data-calories="290 kcal"
+                data-ingredients="Cocoa Buttermilk Sponge, Cream Cheese Frosting, Madagascar Vanilla, Cultured Butter"
+                data-caption="Moist cocoa buttermilk cupcakes swirled with Madagascar vanilla cream cheese frosting.">
+                <img src="images/cupcakes.jpg" alt="Red Velvet Cream Cheese Cupcakes">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 290 kcal</span>
+                    <h3>Red Velvet Cream Cheese Cupcakes</h3>
+                    <p><strong>Ingredients:</strong> Cocoa Buttermilk Sponge, Cream Cheese Frosting, Madagascar Vanilla, Cultured Butter</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Red Velvet Cream Cheese Cupcakes">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Kesar Pista Barfi Platter" data-calories="310 kcal"
+                data-ingredients="Milk Khoya, Kashmiri Saffron, Roasted Pistachios, Pure Cow Ghee, Green Cardamom"
+                data-caption="Rich saffron-infused milk fudge garnished with roasted green pistachios and cardamom.">
+                <img src="images/mithai.jpg" alt="Kesar Pista Barfi Platter">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 310 kcal</span>
+                    <h3>Kesar Pista Barfi Platter</h3>
+                    <p><strong>Ingredients:</strong> Milk Khoya, Kashmiri Saffron, Roasted Pistachios, Pure Cow Ghee, Green Cardamom</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Kesar Pista Barfi Platter">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Alphonso Mango Passion Cooler" data-calories="145 kcal"
+                data-ingredients="Alphonso Mango Puree, Passionfruit Pulp, Sparkling Water, Fresh Mint, Lime Zest"
+                data-caption="Sparkling tropical cooler with Alphonso mango, passionfruit pulp, and crushed mint.">
+                <img src="images/mango-cooler.jpg" alt="Alphonso Mango Passion Cooler">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 145 kcal</span>
+                    <h3>Alphonso Mango Passion Cooler</h3>
+                    <p><strong>Ingredients:</strong> Alphonso Mango Puree, Passionfruit Pulp, Sparkling Water, Fresh Mint, Lime Zest</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Alphonso Mango Passion Cooler">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Hazelnut Praline Dark Truffles" data-calories="260 kcal"
+                data-ingredients="70% Dark Chocolate, Roasted Piedmont Hazelnuts, Caramelized Praline, Heavy Cream, Cocoa Dust"
+                data-caption="Silky 70% dark chocolate ganache truffles wrapped around crunchy caramelized hazelnut praline.">
+                <img src="images/truffles.jpg" alt="Hazelnut Praline Dark Truffles">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 260 kcal</span>
+                    <h3>Hazelnut Praline Dark Truffles</h3>
+                    <p><strong>Ingredients:</strong> 70% Dark Chocolate, Roasted Hazelnuts, Caramelized Praline, Heavy Cream, Cocoa Dust</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Hazelnut Praline Dark Truffles">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box" data-title="Madagascar Vanilla &amp; Berry Sundae" data-calories="340 kcal"
+                data-ingredients="Whole Cream, Madagascar Vanilla Bean, Strawberry Compote, Roasted Almonds, Waffle Crunch"
+                data-caption="Creamy Madagascar vanilla bean sundae topped with warm strawberry compote and roasted almonds.">
+                <img src="images/sundae.jpg" alt="Madagascar Vanilla &amp; Berry Sundae">
+                <div class="content">
+                    <span class="cal-tag"><i class="fas fa-fire-alt"></i> 340 kcal</span>
+                    <h3>Madagascar Vanilla &amp; Berry Sundae</h3>
+                    <p><strong>Ingredients:</strong> Whole Cream, Madagascar Vanilla Bean, Strawberry Compote, Roasted Almonds, Waffle Crunch</p>
+                    <div class="gallery-btns">
+                        <a href="#order" class="btn gallery-order-btn" data-food="Madagascar Vanilla &amp; Berry Sundae">order now</a>
+                        <button type="button" class="btn gallery-zoom-btn" aria-label="Preview image"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="order" id="order">
+        <h1 class="heading"><span>order</span> now </h1>
+
+        <div class="row">
+            <div class="order-summary-panel">
+                <h3><i class="fas fa-receipt"></i> Order Summary</h3>
+                <div id="order-summary-items" class="order-summary-items">
+                    <p class="empty-summary">Your cart is empty. Add items from the menu above or type a dish name.</p>
+                </div>
+                <div class="order-totals">
+                    <div class="total-line"><span>Subtotal</span><span id="summary-subtotal">₹0</span></div>
+                    <div class="total-line"><span>Discount</span><span id="summary-discount">-₹0</span></div>
+                    <div class="total-line"><span>Delivery</span><span id="summary-delivery">Free</span></div>
+                    <div class="total-line grand-total"><span>Total</span><span id="summary-total">₹0</span></div>
+                </div>
+                <div class="promo-tip">Tip: Try promo code <strong>TASTY10</strong> in your cart for 10% off!</div>
+            </div>
+
+            <form id="order-form" novalidate>
+                <div class="inputBox">
+                    <div class="field-group">
+                        <input type="text" id="order-name" placeholder="Name" required>
+                        <small class="error-text"></small>
+                    </div>
+                    <div class="field-group">
+                        <input type="email" id="order-email" placeholder="E-mail" required>
+                        <small class="error-text"></small>
+                    </div>
+                </div>
+                <div class="inputBox">
+                    <div class="field-group">
+                        <input type="tel" id="order-phone" placeholder="Phone Number (10 digits)" required>
+                        <small class="error-text"></small>
+                    </div>
+                    <div class="field-group">
+                        <input type="text" id="order-food" placeholder="Food Name" required>
+                        <small class="error-text"></small>
+                    </div>
+                </div>
+                <div class="inputBox">
+                    <div class="field-group">
+                        <select id="order-slot" aria-label="Delivery time">
+                            <option value="ASAP (30-40 mins)">Delivery: ASAP (30-40 mins)</option>
+                            <option value="In 1 Hour">Delivery: In 1 Hour</option>
+                            <option value="Evening (7:00 PM - 8:00 PM)">Delivery: Evening (7:00 PM - 8:00 PM)</option>
+                        </select>
+                    </div>
+                    <div class="field-group payment-options" role="radiogroup" aria-label="Payment method">
+                        <label class="pay-pill active"><input type="radio" name="payment" value="Cash on Delivery" checked> COD</label>
+                        <label class="pay-pill"><input type="radio" name="payment" value="UPI"> UPI</label>
+                        <label class="pay-pill"><input type="radio" name="payment" value="Card"> Card</label>
+                    </div>
+                </div>
+                <div class="field-group full-width">
+                    <textarea id="order-address" placeholder="Delivery Address" cols="30" rows="5" required></textarea>
+                    <small class="error-text"></small>
+                </div>
+                <div class="form-submit-wrap">
+                    <button type="submit" class="btn0">order now</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="nimbu-section" id="lucky-charm">
+        <div class="nimbu-stage" id="nimbu-stage">
+            <canvas id="nimbu-canvas" aria-hidden="true"></canvas>
+
+            <div class="nimbu-overlay">
+                <div class="nimbu-top-row">
+                    <div class="nimbu-brand-col">
+                        <span class="nimbu-pill"><i class="fas fa-pepper-hot"></i> Interactive 3D Kitchen Charm</span>
+                        <h2>Nimbu Mirchi Tradition</h2>
+                        <p>Drag, pull &amp; fling the lemon and green chillies, or sweep across the screen.</p>
+                    </div>
+                    <div class="nimbu-controls">
+                        <button type="button" id="nimbu-flick-btn" class="nimbu-ctrl-btn">
+                            <i class="fas fa-hand-sparkles"></i> Fling Charm
+                        </button>
+                        <button type="button" id="nimbu-breeze-btn" class="nimbu-ctrl-btn active" aria-pressed="true">
+                            <i class="fas fa-wind"></i> Breeze: On
+                        </button>
+                    </div>
+                </div>
+
+                <nav aria-label="Footer navigation" class="nimbu-nav">
+                    <a href="#popular">All Dishes</a>
+                    <a href="#speciality">Chef Specials</a>
+                    <a href="#gallery">Food Gallery</a>
+                    <a href="#order">Order Now</a>
+                </nav>
+
+                <div class="nimbu-bottom-bar">
+                    <div class="nimbu-contact-strip">
+                        <span><i class="fas fa-envelope"></i> mca134147148@gmail.com</span>
+                        <span><i class="fas fa-phone-alt"></i> 8926302004</span>
+                        <span><i class="fas fa-map-marker-alt"></i> Centurion University</span>
+                    </div>
+                    <ul class="nimbu-policies">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#popular">Nutrition &amp; Menu</a></li>
+                        <li><a href="#order">Fast Delivery</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <h3>Contact Us</h3>
+                <ul>
+                    <li>Email: mca134147148@gmail.com</li>
+                    <li>Phone: 8926302004</li>
+                    <li>Address: Centurion University</li>
+                </ul>
+            </div>
+            <div class="footer-content">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#speciality">our special</a></li>
+                    <li><a href="#popular">popular foods</a></li>
+                    <li><a href="#gallery">gallery</a></li>
+                    <li><a href="#order">order now</a></li>
+                </ul>
+            </div>
+            <div class="footer-content">
+                <h3>Follow Us</h3>
+                <ul class="social-icons">
+                    <li><span class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></span></li>
+                    <li><span class="social-icon" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></span></li>
+                    <li><span class="social-icon" aria-label="YouTube"><i class="fab fa-youtube"></i></span></li>
+                    <li><span class="social-icon" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></span></li>
+                    <li><span class="social-icon" aria-label="GitHub"><i class="fab fa-github"></i></span></li>
+                    <li><span class="social-icon" aria-label="Pinterest"><i class="fab fa-pinterest"></i></span></li>
+                </ul>
+            </div>
+        </div>
+
+        <h1 class="credit">
+            created by <span>DISHA SHRABANI SACHIN</span> | all rights are reserved
+        </h1>
+    </section>
+
+    <a href="#home" class="fas fa-angle-up" id="scroll-top" aria-label="Scroll to top"></a>
+
+    <!-- Cart drawer -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-bag"></i> Your Cart</h3>
+            <button type="button" class="close-btn" id="close-cart" aria-label="Close cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="promo-row">
+                <input type="text" id="promo-input" placeholder="Promo code (TASTY10)">
+                <button type="button" id="apply-promo" class="btn0 btn-sm">Apply</button>
+            </div>
+            <div class="cart-totals">
+                <div><span>Subtotal</span><span id="cart-subtotal">₹0</span></div>
+                <div><span>Discount</span><span id="cart-discount">-₹0</span></div>
+                <div class="cart-grand"><span>Total</span><span id="cart-total">₹0</span></div>
+            </div>
+            <div class="cart-actions">
+                <button type="button" id="clear-cart" class="btn-clear">Clear</button>
+                <button type="button" id="checkout-btn" class="btn0">Proceed to Order</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Dish quick-view modal -->
+    <div class="modal" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+        <div class="modal-card quick-view-card">
+            <button type="button" class="close-btn modal-close" aria-label="Close modal">&times;</button>
+            <img id="qv-img" src="" alt="">
+            <div class="qv-info">
+                <h3 id="qv-title"></h3>
+                <div class="qv-meta">
+                    <p class="qv-price" id="qv-price"></p>
+                    <span class="qv-cal" id="qv-cal"><i class="fas fa-fire-alt"></i> 0 kcal</span>
+                </div>
+                <p class="qv-desc" id="qv-desc"></p>
+                <div class="qv-ingredients-box">
+                    <strong><i class="fas fa-leaf"></i> Recipe Ingredients:</strong>
+                    <ul id="qv-ingredients" class="qv-ingredients-list"></ul>
+                </div>
+                <div class="qv-options">
+                    <label>Portion Size:</label>
+                    <div class="size-pills" id="qv-sizes">
+                        <button type="button" class="size-pill active" data-multiplier="1">Regular</button>
+                        <button type="button" class="size-pill" data-multiplier="1.4">Large (+40%)</button>
+                        <button type="button" class="size-pill" data-multiplier="1.8">Family (+80%)</button>
+                    </div>
+                </div>
+                <div class="qv-qty-row">
+                    <div class="qty-control">
+                        <button type="button" id="qv-minus">-</button>
+                        <span id="qv-qty">1</span>
+                        <button type="button" id="qv-plus">+</button>
+                    </div>
+                    <button type="button" id="qv-add-btn" class="btn0">Add to Cart - <span id="qv-total">₹0</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery lightbox modal -->
+    <div class="modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+        <div class="modal-card lightbox-card">
+            <button type="button" class="close-btn modal-close" aria-label="Close lightbox">&times;</button>
+            <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo"><i class="fas fa-chevron-left"></i></button>
+            <div class="lb-body">
+                <img id="lb-img" src="" alt="">
+                <span class="cal-tag" id="lb-cal"></span>
+                <h3 id="lb-title"></h3>
+                <p id="lb-caption"></p>
+                <p class="lb-ingredients" id="lb-ingredients"></p>
+                <a href="#order" class="btn0" id="lb-order-btn">Order This Dish</a>
+            </div>
+            <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Order confirmation modal -->
+    <div class="modal" id="order-confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <div class="modal-card confirm-card">
+            <div class="confirm-icon"><i class="fas fa-check-circle"></i></div>
+            <h3 id="confirm-title">Order Confirmed!</h3>
+            <p id="confirm-message"></p>
+            <div id="confirm-details" class="confirm-details"></div>
+            <button type="button" class="btn0 modal-close">Awesome, Thanks!</button>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <div class="loader-container">
+        <div class="loader-spinner">
+            <i class="fas fa-utensils"></i>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module">
+        import { createNimbuMirchi } from "./nimbu-mirchi.js";
+
+        const stage = document.querySelector("#nimbu-stage");
+        const canvas = document.querySelector("#nimbu-canvas");
+        const flickBtn = document.querySelector("#nimbu-flick-btn");
+        const breezeBtn = document.querySelector("#nimbu-breeze-btn");
+
+        if (stage && canvas) {
+            let isVisible = true;
+            let breezeOn = true;
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    isVisible = entries[0]?.isIntersecting ?? true;
+                },
+                { threshold: 0.05 }
+            );
+            observer.observe(stage);
+
+            try {
+                const charm = createNimbuMirchi({
+                    container: stage,
+                    canvas,
+                    anchorY: () => (window.innerWidth <= 520 ? 12 : 0),
+                    active: () => isVisible && !document.hidden,
+                    shadows: true,
+                    breeze: true,
+                });
+
+                flickBtn?.addEventListener("click", () => {
+                    charm.pulse((Math.random() > 0.5 ? 1 : -1) * 0.22);
+                });
+
+                breezeBtn?.addEventListener("click", () => {
+                    breezeOn = !breezeOn;
+                    charm.setBreeze(breezeOn);
+                    breezeBtn.classList.toggle("active", breezeOn);
+                    breezeBtn.setAttribute("aria-pressed", String(breezeOn));
+                    breezeBtn.innerHTML = `<i class="fas fa-wind"></i> Breeze: ${breezeOn ? "On" : "Off"}`;
+                });
+            } catch (err) {
+                console.warn("NimbuMirchi WebGL setup skipped:", err);
+            }
+        }
+    </script>
+</body>
+
+</html>
